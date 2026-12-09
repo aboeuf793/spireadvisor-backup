@@ -1,0 +1,62 @@
+<Window x:Class="SpireAdvisor.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SpireAdvisor" Width="390" Height="500" MinWidth="340" MinHeight="390"
+        WindowStyle="None" ResizeMode="CanResizeWithGrip" Topmost="True"
+        Background="Transparent" AllowsTransparency="True" ShowInTaskbar="True"
+        Loaded="Window_Loaded" Closed="Window_Closed">
+    <Border Margin="5" Padding="16" CornerRadius="12"
+            Background="{StaticResource PanelBrush}"
+            BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1.5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" LastChildFill="True" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Button DockPanel.Dock="Right" Content="×" Width="30" Height="28"
+                        Click="Close_Click" Background="#FF292C32" Foreground="{StaticResource TextBrush}"
+                        BorderBrush="#FF5A5141" FontSize="17" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="◆" Foreground="{StaticResource AccentBrush}" FontSize="15" Margin="0,0,8,0" />
+                    <TextBlock Text="SpireAdvisor" Foreground="{StaticResource AccentBrush}" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="  独立版" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Bottom" Margin="5,0,0,2" />
+                </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1" Margin="0,14,0,12" Padding="10,8" CornerRadius="6"
+                    Background="#FF202329" BorderBrush="#FF49463F" BorderThickness="1">
+                <DockPanel>
+                    <Ellipse x:Name="ConnectionDot" Width="9" Height="9" Fill="#FFB48A52" Margin="0,0,9,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="ConnectionText" Text="正在连接 STS2MCP…" Foreground="{StaticResource TextBrush}" />
+                </DockPanel>
+            </Border>
+
+            <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                <TextBlock x:Name="PlayerHeading" Text="等待对局状态" Foreground="{StaticResource TextBrush}" FontSize="17" FontWeight="SemiBold" />
+                <TextBlock x:Name="PlayerDetails" Text="请启动游戏并启用 STS2MCP。" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="手牌 / 当前状态" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,0,0,5" />
+                    <TextBlock x:Name="HandText" Text="—" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" LineHeight="22" />
+                    <TextBlock Text="敌方意图" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,14,0,5" />
+                    <TextBlock x:Name="EnemyText" Text="—" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" LineHeight="22" />
+                    <Border Margin="0,16,0,0" Padding="10" CornerRadius="6" Background="#FF30291C" BorderBrush="#FF8E6B2C" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="建议状态" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
+                            <TextBlock x:Name="AdviceText" Text="尚未收到有效游戏状态。" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" Margin="0,5,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="4" x:Name="FooterText" Text="本机只读 · 联机功能实验性 · 不控制游戏" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,12,0,0" />
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,12 @@
+<Application x:Class="SpireAdvisor.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="PanelBrush" Color="#F0161A20" />
+        <SolidColorBrush x:Key="PanelBorderBrush" Color="#FFBD913D" />
+        <SolidColorBrush x:Key="TextBrush" Color="#FFF3E7CC" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#FFB4A990" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#FFFFC94A" />
+    </Application.Resources>
+</Application>
