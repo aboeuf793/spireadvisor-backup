@@ -142,8 +142,7 @@ public partial class MainWindow : Window
 
     private void Header_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {
-        if (e.LeftButton == System.Windows.Input.MouseButtonState.Pressed &&
-            e.OriginalSource is System.Windows.Controls.TextBlock or System.Windows.Shapes.Ellipse)
+        if (e.LeftButton == System.Windows.Input.MouseButtonState.Pressed)
             DragMove();
     }
 

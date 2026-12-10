@@ -17,16 +17,23 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <DockPanel Grid.Row="0" LastChildFill="True" MouseLeftButtonDown="Header_MouseLeftButtonDown">
-                <Button DockPanel.Dock="Right" Content="×" Width="30" Height="28"
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="Transparent" MinHeight="32" Cursor="SizeAll"
+                        ToolTip="按住标题栏拖动面板" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="◆" Foreground="{StaticResource AccentBrush}" FontSize="15" Margin="0,0,8,0" />
+                        <TextBlock Text="SpireAdvisor" Foreground="{StaticResource AccentBrush}" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="  独立版" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Bottom" Margin="5,0,0,2" />
+                    </StackPanel>
+                </Border>
+                <Button Grid.Column="1" Content="×" Width="30" Height="28"
                         Click="Close_Click" Background="#FF292C32" Foreground="{StaticResource TextBrush}"
                         BorderBrush="#FF5A5141" FontSize="17" />
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="◆" Foreground="{StaticResource AccentBrush}" FontSize="15" Margin="0,0,8,0" />
-                    <TextBlock Text="SpireAdvisor" Foreground="{StaticResource AccentBrush}" FontSize="20" FontWeight="SemiBold" />
-                    <TextBlock Text="  独立版" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Bottom" Margin="5,0,0,2" />
-                </StackPanel>
-            </DockPanel>
+            </Grid>
 
             <Border Grid.Row="1" Margin="0,14,0,12" Padding="10,8" CornerRadius="6"
                     Background="#FF202329" BorderBrush="#FF49463F" BorderThickness="1">

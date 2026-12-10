@@ -1,6 +1,6 @@
 # SpireAdvisor 独立桌面端（STS2MCP 桥接预览）
 
-Windows 置顶面板从本机 `127.0.0.1:15526` 读取 `GET /api/v1/singleplayer`；检测到联机时改读 `GET /api/v1/multiplayer`。客户端不会发出 POST，也不会点击、投票或控制游戏。游戏中只勾选 **STS2 MCP**，不要勾选旧版 **SpireAdvisor** mod；修改勾选后需要重启游戏。
+Windows 置顶面板从本机 `127.0.0.1:15526` 读取 `GET /api/v1/singleplayer`；检测到联机时改读 `GET /api/v1/multiplayer`。按住面板顶部标题栏的任意空白处或标题文字即可拖动。客户端不会发出 POST，也不会点击、投票或控制游戏。游戏中只勾选 **STS2 MCP**，不要勾选旧版 **SpireAdvisor** mod；修改勾选后需要重启游戏。
 
 桌面端显示本机角色、生命/能量/手牌、公共敌人及意图；卡牌奖励和卡牌选择画面显示候选牌。`dist/SpireAdvisor.Desktop.ModelPreview` 是 SpireNet 模型预览版：它从只读 `GET /api/v1/spireadvisor/obs` 获取原编码器的二进制 OBS，送至本机推理服务，并核对动作数、角色、编码参数和状态是否过期。药水的领取、购买、使用或丢弃由这些决策中的合法动作表示。遇到忙碌动画、未识别画面、无效 OBS 或未知决策类型时，面板显示具体暂停原因并清除旧排名。旧版 `dist/SpireAdvisor.Desktop` 仍是非模型基础建议版。联机模型观测尚未验证，面板不会将联机 JSON 填零后送入单人模型，也不会展示看似有效的联机模型排名。
 
@@ -31,6 +31,8 @@ Windows 置顶面板从本机 `127.0.0.1:15526` 读取 `GET /api/v1/singleplayer
 4. 进入单人战斗、卡牌奖励、路线、事件、商店等画面检查真实模型建议；再由未装相关 mod 的队友加入测试局，分别测试你做房主和加入者。联机功能仍按实验性处理，未完成实测前不保证与所有版本/队友环境兼容。
 
 若要回退，关闭游戏和建议面板后，将 `artifacts/pre-all-choice-capture-20261210/STS2_MCP.dll` 放回游戏 `mods` 目录，并把同一备份目录下对应的桌面程序文件放回 `dist/SpireAdvisor.Desktop.ModelPreview4` 或 `dist/SpireAdvisor.Desktop.ModelPreview`。也可以直接取消勾选 **STS2 MCP** 并重启游戏。更早版本的备份仍在 `artifacts` 目录；备份文件不上传到 GitHub。
+
+如果只想回退可拖动标题栏，关闭建议面板后，可从 `artifacts/pre-draggable-20261210` 恢复对应目录中的桌面程序文件；游戏模组不需要更换。
 
 ## 构建与测试
 
