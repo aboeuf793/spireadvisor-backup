@@ -9,6 +9,16 @@ dist/
 workshop/upload/
 workshop/uploader/
 workshop-modelib/upload/
+desktop/**/bin/
+desktop/**/obj/
+third_party/**/bin/
+third_party/**/obj/
+third_party/**/out/
+third_party/STS2MCP-main/
+third_party/**/.claude/settings.local.json
+tools/
+artifacts/
+*.zip
 
 # Compile-time game reference DLLs (copy from your STS2 install; see mod/refs/README.md)
 mod/refs/*.dll

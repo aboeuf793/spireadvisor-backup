@@ -18,8 +18,8 @@ internal static partial class McpAdviceEngine
 
         if (!Object(root, "battle", out JsonElement battle) ||
             !Boolean(battle, "is_play_phase") ||
-            !string.Equals(String(battle, "turn"), "player", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(String(battle, "turn"), "players", StringComparison.OrdinalIgnoreCase))
+            (!string.Equals(String(battle, "turn"), "player", StringComparison.OrdinalIgnoreCase) &&
+             !string.Equals(String(battle, "turn"), "players", StringComparison.OrdinalIgnoreCase)))
             return "战斗尚未进入可出牌阶段；已暂停建议。";
 
         if (!Object(root, "player", out JsonElement player) ||
@@ -31,6 +31,7 @@ internal static partial class McpAdviceEngine
         if (multiplayer && (!root.TryGetProperty("players", out JsonElement players) ||
                             players.ValueKind != JsonValueKind.Array ||
                             !root.TryGetProperty("local_player_slot", out JsonElement slot) ||
+                            slot.ValueKind != JsonValueKind.Number ||
                             !slot.TryGetInt32(out int localSlot) ||
                             localSlot < 0 || localSlot >= players.GetArrayLength() ||
                             !Boolean(players[localSlot], "is_local")))

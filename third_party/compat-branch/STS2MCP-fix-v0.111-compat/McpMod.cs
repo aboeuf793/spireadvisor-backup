@@ -85,6 +85,11 @@ public static partial class McpMod
             // Optional settings UI patches should not block the HTTP bridge itself.
             TryApplyHarmonyPatches();
 
+            // Load the disabled advisor as a read-only library at startup so its card-selection
+            // capture hooks are installed before the player opens a prompt. Loading it lazily on
+            // the first OBS request misses prompts that are already on screen.
+            TryInitializeSpireAdvisorBridge();
+
             // Connect to main thread process frame for action execution
             var tree = (SceneTree)Engine.GetMainLoop();
             tree.Connect(SceneTree.SignalName.ProcessFrame, Callable.From(ProcessMainThreadQueue));
@@ -178,14 +183,11 @@ public static partial class McpMod
         {
             var request = context.Request;
             var response = context.Response;
-            response.Headers.Add("Access-Control-Allow-Origin", "*");
-            response.Headers.Add("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-            response.Headers.Add("Access-Control-Allow-Headers", "Content-Type");
-
-            if (request.HttpMethod == "OPTIONS")
+            // SpireAdvisor's dedicated bridge is read-only. Do not expose the upstream
+            // action endpoints (or cross-origin browser access) in multiplayer.
+            if (request.HttpMethod != "GET")
             {
-                response.StatusCode = 204;
-                response.Close();
+                SendError(response, 405, "Read-only SpireAdvisor bridge: GET only.");
                 return;
             }
 
@@ -212,6 +214,10 @@ public static partial class McpMod
                     HandlePostAction(request, response);
                 else
                     SendError(response, 405, "Method not allowed");
+            }
+            else if (path == "/api/v1/spireadvisor/obs")
+            {
+                HandleGetSpireAdvisorObservation(request, response);
             }
             else if (path == "/api/v1/multiplayer")
             {

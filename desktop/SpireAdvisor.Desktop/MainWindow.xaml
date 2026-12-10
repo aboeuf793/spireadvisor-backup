@@ -43,20 +43,20 @@
 
             <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <TextBlock Text="手牌 / 当前状态" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,0,0,5" />
+                    <TextBlock x:Name="HandHeading" Text="手牌 / 当前状态" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,0,0,5" />
                     <TextBlock x:Name="HandText" Text="—" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" LineHeight="22" />
-                    <TextBlock Text="敌方意图" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,14,0,5" />
+                    <TextBlock x:Name="EnemyHeading" Text="敌方意图" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,14,0,5" />
                     <TextBlock x:Name="EnemyText" Text="—" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" LineHeight="22" />
                     <Border Margin="0,16,0,0" Padding="10" CornerRadius="6" Background="#FF30291C" BorderBrush="#FF8E6B2C" BorderThickness="1">
                         <StackPanel>
-                            <TextBlock Text="建议状态" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
+                            <TextBlock x:Name="AdviceTitle" Text="SpireNet 模型建议 · 等待观测" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
                             <TextBlock x:Name="AdviceText" Text="尚未收到有效游戏状态。" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" Margin="0,5,0,0" />
                         </StackPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>
 
-            <TextBlock Grid.Row="4" x:Name="FooterText" Text="本机只读 · 联机功能实验性 · 不控制游戏" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,12,0,0" />
+            <TextBlock Grid.Row="4" x:Name="FooterText" Text="本机只读 · 联机实验性 · 不控制游戏" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,12,0,0" />
         </Grid>
     </Border>
 </Window>

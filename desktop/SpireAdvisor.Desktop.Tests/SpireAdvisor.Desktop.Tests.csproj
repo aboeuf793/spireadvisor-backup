@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="..\SpireAdvisor.Desktop\McpAdviceEngine.cs" Link="McpAdviceEngine.cs" />
     <Compile Include="..\SpireAdvisor.Desktop\Sts2McpClient.cs" Link="Sts2McpClient.cs" />
+    <Compile Include="..\SpireAdvisor.Desktop\StateSummary.cs" Link="StateSummary.cs" />
   </ItemGroup>
 </Project>
